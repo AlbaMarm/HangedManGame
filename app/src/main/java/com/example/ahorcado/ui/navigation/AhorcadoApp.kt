@@ -84,7 +84,7 @@ fun AhorcadoApp(
                         // Volver a Inicio -->
                         navController.popBackStack(AhorcadoScreen.Inicio.name, inclusive = false)
                     },
-                    icon = { Icon(Icons.Default.PlayArrow, contentDescription = "Jugar") },
+                    icon = { Icon(Icons.Default.PlayArrow, contentDescription = stringResource(R.string.play)) },
                     colors = itemColors
                 )
                 NavigationBarItem(
@@ -94,7 +94,7 @@ fun AhorcadoApp(
                             navController.navigate(AhorcadoScreen.Ajustes.name)
                         }
                     },
-                    icon = { Icon(Icons.Default.Settings, contentDescription = "Ajustes") },
+                    icon = { Icon(Icons.Default.Settings, contentDescription = stringResource(R.string.settings_title)) },
                     colors = itemColors
                 )
             }

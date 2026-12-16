@@ -5,7 +5,7 @@
     <string name="enter_letter">Write a letter</string>
     <string name="try_letter">Try</string>
     <string name="used_letters">Letters used: %s</string>
-    <string name="hint">Hist</string>
+    <string name="hint">Hint</string>
     <string name="leave_title">Leave the game?</string>
     <string name="leave_text">You will lose your progress in this game.</string>
     <string name="leave_yes">Leave</string>

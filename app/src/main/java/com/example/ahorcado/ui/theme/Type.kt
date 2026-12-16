@@ -8,7 +8,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.example.ahorcado.R
 
-// Fuente del título (res/font/rye.ttf)
 val TitleFont = FontFamily(Font(R.font.epilogue))
 
 // Set of Material typography styles to start with
