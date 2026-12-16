@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Hanged_man</string>
+    <string name="letter_used">That letter has already been used</string>
+    <string name="enter_letter">Write a letter</string>
+    <string name="try_letter">Try</string>
+    <string name="used_letters">Letters used: %s</string>
+    <string name="hint">Hist</string>
+    <string name="leave_title">Leave the game?</string>
+    <string name="leave_text">You will lose your progress in this game.</string>
+    <string name="leave_yes">Leave</string>
+    <string name="leave_no">Keep playing</string>
+    <string name="hangman_image">Hangman drawing</string>
+
+    <!-- HomeScreen -->
+    <string name="app_title">The Hanged Man</string>
+    <string name="play">Play</string>
+    <string name="player_name">Name of the player</string>
+    <string name="name_required">Write your name to play</string>
+    <string name="category">Category</string>
+    <string name="difficulty">Difficulty</string>
+    <string name="category_countries">Countries</string>
+    <string name="category_food">Food</string>
+    <string name="category_tech">Tech</string>
+    <string name="difficulty_easy">Easy</string>
+    <string name="difficulty_normal">Normal</string>
+    <string name="difficulty_hard">Hard</string>
+
+    <!-- SettingsScreen -->
+    <string name="settings_title">Settings</string>
+    <string name="dark_theme">Dark theme</string>
+    <string name="hints">Use hints</string>
+    <string name="show_category">Show category during the game</string>
+    <string name="words_per_game">Words per game</string>
+</resources>

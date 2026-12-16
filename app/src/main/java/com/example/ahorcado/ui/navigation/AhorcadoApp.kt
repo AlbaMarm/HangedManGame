@@ -1,0 +1,130 @@
+package com.example.ahorcado.ui.navigation
+
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavHostController
+import androidx.navigation.NavType
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import com.example.ahorcado.ui.screens.GameScreen
+import com.example.ahorcado.ui.screens.HomeScreen
+import com.example.ahorcado.ui.screens.SettingsScreen
+import com.example.ahorcado.viewmodel.GameViewModel
+import com.example.ahorcado.viewmodel.SettingsViewModel
+
+
+@Composable
+fun AhorcadoApp(
+    settingsViewModel: SettingsViewModel,
+    viewModel: GameViewModel = viewModel(),
+    navController: NavHostController = rememberNavController()
+) {
+    val backStackEntry by navController.currentBackStackEntryAsState()
+    val currentRoute = backStackEntry?.destination?.route
+    val settings by settingsViewModel.uiState.collectAsState()
+
+    val itemColors = NavigationBarItemDefaults.colors(
+        selectedIconColor = MaterialTheme.colorScheme.background,
+        unselectedIconColor = MaterialTheme.colorScheme.onBackground,
+        indicatorColor = MaterialTheme.colorScheme.primary
+    )
+
+    Scaffold(
+        containerColor = MaterialTheme.colorScheme.background,
+        contentColor = MaterialTheme.colorScheme.onBackground,
+        bottomBar = {
+            NavigationBar(containerColor = MaterialTheme.colorScheme.secondary) {
+                NavigationBarItem(
+                    selected = currentRoute != AhorcadoScreen.Ajustes.name,
+                    onClick = {
+                        // Volver a Inicio -->
+                        navController.popBackStack(AhorcadoScreen.Inicio.name, inclusive = false)
+                    },
+                    icon = { Icon(Icons.Default.PlayArrow, contentDescription = "Jugar") },
+                    colors = itemColors
+                )
+                NavigationBarItem(
+                    selected = currentRoute == AhorcadoScreen.Ajustes.name,
+                    onClick = {
+                        if (currentRoute != AhorcadoScreen.Ajustes.name) {
+                            navController.navigate(AhorcadoScreen.Ajustes.name)
+                        }
+                    },
+                    icon = { Icon(Icons.Default.Settings, contentDescription = "Ajustes") },
+                    colors = itemColors
+                )
+            }
+        }
+    ) { innerPadding ->
+        NavHost(
+            navController = navController,
+            startDestination = AhorcadoScreen.Inicio.name,
+            modifier = Modifier.padding(innerPadding)
+        ) {
+            composable(route = AhorcadoScreen.Inicio.name) {
+                HomeScreen(
+                    onStart = { nombre, categoria, dificultad ->
+                        // Como en Cupcake: primero se le pasan los datos al ViewModel...
+                        viewModel.startGame(categoria, dificultad, settings.wordsPerGame)
+                        // ...y luego se navega, con los argumentos en la ruta
+                        navController.navigate(
+                            "${AhorcadoScreen.Juego.name}/$nombre/${categoria.name}/${dificultad.name}"
+                        )
+                    }
+                )
+            }
+            composable(
+                route = "${AhorcadoScreen.Juego.name}/{jugador}/{categoria}/{dificultad}",
+                arguments = listOf(
+                    navArgument("jugador") { type = NavType.StringType },
+                    navArgument("categoria") { type = NavType.StringType },
+                    navArgument("dificultad") { type = NavType.StringType }
+                )
+            ) { entry ->
+                val jugador = entry.arguments?.getString("jugador") ?: ""
+                GameScreen(
+                    showCategory = settings.showCategory,
+                    hintsEnabled = settings.hintsEnabled,
+                    onGameOver = { score ->
+                        navController.navigate("${AhorcadoScreen.Resultado.name}/$jugador/$score") {
+                            popUpTo(AhorcadoScreen.Inicio.name) // al volver atrás no regresas a la partida terminada
+                        }
+                    },
+                    onAbandon = {
+                        navController.popBackStack(AhorcadoScreen.Inicio.name, inclusive = false)
+                    },
+                    gameViewModel = viewModel
+                )
+            }
+            composable(
+                route = "${AhorcadoScreen.Resultado.name}/{jugador}/{puntuacion}",
+                arguments = listOf(
+                    navArgument("jugador") { type = NavType.StringType },
+                    navArgument("puntuacion") { type = NavType.IntType }
+                )
+            ) {
+                Text("Resultado")
+            }
+            composable(route = AhorcadoScreen.Ajustes.name) {
+                SettingsScreen(settingsViewModel = settingsViewModel)
+            }
+        }
+    }
+}
