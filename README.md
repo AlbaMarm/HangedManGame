@@ -43,11 +43,12 @@ Proyecto 1º trimestre --> Programación Multimedia y Dispositivos Móviles (2º
 
 1. Clona el repositorio:
 
-        git clone https://github.com/AlbaMarm/ElAhorcado.git
+        git clone https://github.com/AlbaMarm/HangedManGame.git
 
-2. Ábrelo con Android Studio.
-3. Sincroniza Gradle y ejecuta la app en un emulador o en un móvil.
+2. Abre la carpeta `HangedManGame` con Android Studio.
+3. Espera a que Gradle sincronice.
+4. Ejecuta la app (Run) en un emulador o en un móvil con la depuración USB activada.
 
 ## Autora
 
-Alba Marmolejo Ramos @AlbaMarm
+Alba Marmolejo Ramos ([@AlbaMarm](https://github.com/AlbaMarm))
