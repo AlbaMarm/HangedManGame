@@ -25,6 +25,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.ahorcado.ui.screens.GameScreen
 import com.example.ahorcado.ui.screens.HomeScreen
+import com.example.ahorcado.ui.screens.ResultScreen
 import com.example.ahorcado.ui.screens.SettingsScreen
 import com.example.ahorcado.viewmodel.GameViewModel
 import com.example.ahorcado.viewmodel.SettingsViewModel
@@ -119,8 +120,19 @@ fun AhorcadoApp(
                     navArgument("jugador") { type = NavType.StringType },
                     navArgument("puntuacion") { type = NavType.IntType }
                 )
-            ) {
-                Text("Resultado")
+            ) { entry ->
+                val jugador = entry.arguments?.getString("jugador") ?: ""
+                val puntuacion = entry.arguments?.getInt("puntuacion") ?: 0
+                val gameState by viewModel.uiState.collectAsState()
+
+                ResultScreen(
+                    playerName = jugador,
+                    score = puntuacion,
+                    playedWords = gameState.playedWords,
+                    onPlayAgain = {
+                        navController.popBackStack(AhorcadoScreen.Inicio.name, inclusive = false)
+                    }
+                )
             }
             composable(route = AhorcadoScreen.Ajustes.name) {
                 SettingsScreen(settingsViewModel = settingsViewModel)

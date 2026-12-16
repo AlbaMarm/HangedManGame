@@ -32,5 +32,15 @@
     <string name="show_category">Mostrar la categoría en la partida</string>
     <string name="words_per_game">Palabras por partida</string>
 
+    <!-- ResultScreen -->
+    <string name="result_title">Resultado</string>
+    <string name="played_words">Palabras de la partida</string>
+    <string name="score_points">%d puntos</string>
+    <string name="word_guessed">Acertada</string>
+    <string name="word_missed">Fallada</string>
+    <string name="share">Compartir puntuación</string>
+    <string name="play_again">Volver a jugar</string>
+    <string name="share_title">Compartir con</string>
+    <string name="share_text">¡%1$s has conseguido: %2$d puntos!</string>
 
 </resources>

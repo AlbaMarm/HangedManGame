@@ -32,4 +32,16 @@
     <string name="hints">Use hints</string>
     <string name="show_category">Show category during the game</string>
     <string name="words_per_game">Words per game</string>
+
+    <!-- ResultScreen -->
+    <string name="result_title">Result</string>
+    <string name="played_words">Words in this game</string>
+    <string name="score_points">%d points</string>
+    <string name="word_guessed">Guessed</string>
+    <string name="word_missed">Missed</string>
+    <string name="share">Share score</string>
+    <string name="play_again">Play again</string>
+    <string name="share_title">Share with</string>
+    <string name="share_text">%1$s scored %2$d points!</string>
+
 </resources>
