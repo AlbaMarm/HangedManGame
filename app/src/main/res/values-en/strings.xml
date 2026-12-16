@@ -11,6 +11,12 @@
     <string name="leave_yes">Leave</string>
     <string name="leave_no">Keep playing</string>
     <string name="hangman_image">Hangman drawing</string>
+    <string name="word_lost_title">You didn\'t guess the word!</string>
+    <string name="word_lost_text">The word: %s.</string>
+    <string name="next_word">Next</string>
+    <string name="see_result">See result</string>
+    <string name="home_title">Home</string>
+    <string name="game_title">Game</string>
 
     <!-- HomeScreen -->
     <string name="app_title">The Hanged Man</string>

@@ -6,8 +6,10 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
@@ -72,10 +74,29 @@ fun GameScreen(
         )
     }
 
+    uiState.lostWord?.let { word -> // Dialogo de perder
+        val isLast = uiState.wordCount >= uiState.wordsPerGame
+        AlertDialog(
+            onDismissRequest = { }, // no se cierra tocando fuera
+            title = { Text(stringResource(R.string.word_lost_title)) },
+            text = { Text(stringResource(R.string.word_lost_text, word)) },
+            confirmButton = {
+                TextButton(onClick = { gameViewModel.dismissLostWord() }) {
+                    Text(
+                        stringResource(
+                            if (isLast) R.string.see_result else R.string.next_word
+                        )
+                    )
+                }
+            }
+        )
+    }
+
     Column(
         modifier = modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
+            .verticalScroll(rememberScrollState())
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {

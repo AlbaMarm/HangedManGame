@@ -35,66 +35,69 @@ fun ResultScreen(
     val shareText = stringResource(R.string.share_text, playerName, score)
     val shareTitle = stringResource(R.string.share_title)
 
-    Column(
+    LazyColumn( // lista con scroll
         modifier = modifier
             .fillMaxSize()
             .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Text(
-            text = stringResource(R.string.result_title),
-            fontSize = 32.sp,
-            color = MaterialTheme.colorScheme.onBackground,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth()
-        )
+        item {
+            Text(
+                text = stringResource(R.string.result_title),
+                fontSize = 32.sp,
+                color = MaterialTheme.colorScheme.onBackground,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth()
+            )
+        }
 
-        ScoreCard(playerName = playerName, score = score)
+        item { ScoreCard(playerName = playerName, score = score) }
 
-        Text(
-            text = stringResource(R.string.played_words),
-            fontSize = 18.sp,
-            color = MaterialTheme.colorScheme.onBackground
-        )
+        item {
+            Text(
+                text = stringResource(R.string.played_words),
+                fontSize = 18.sp,
+                color = MaterialTheme.colorScheme.onBackground
+            )
+        }
 
-        // Lista palabras jugadas
-        LazyColumn(
-            modifier = Modifier.weight(1f),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            items(playedWords) { played ->
-                PlayedWordRow(played)
-            }
+        // palabras jugadas
+        items(playedWords) { played ->
+            PlayedWordRow(played)
         }
 
         // Intent implícito --> comparte la puntuación
-        Button(
-            onClick = {
-                val intent = Intent(Intent.ACTION_SEND).apply {
-                    type = "text/plain"
-                    putExtra(Intent.EXTRA_TEXT, shareText)
-                }
-                context.startActivity(Intent.createChooser(intent, shareTitle))
-            },
-            colors = ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.secondary,
-                contentColor = MaterialTheme.colorScheme.onBackground
-            ),
-            border = BorderStroke(3.dp, MaterialTheme.colorScheme.outline),
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Text(stringResource(R.string.share))
+        item {
+            Button(
+                onClick = {
+                    val intent = Intent(Intent.ACTION_SEND).apply {
+                        type = "text/plain"
+                        putExtra(Intent.EXTRA_TEXT, shareText)
+                    }
+                    context.startActivity(Intent.createChooser(intent, shareTitle))
+                },
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.secondary,
+                    contentColor = MaterialTheme.colorScheme.onBackground
+                ),
+                border = BorderStroke(3.dp, MaterialTheme.colorScheme.outline),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(stringResource(R.string.share))
+            }
         }
 
-        Button(
-            onClick = onPlayAgain,
-            colors = ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.primary,
-                contentColor = MaterialTheme.colorScheme.background
-            ),
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Text(stringResource(R.string.play_again))
+        item {
+            Button(
+                onClick = onPlayAgain,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.background
+                ),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(stringResource(R.string.play_again))
+            }
         }
     }
 }

@@ -84,6 +84,7 @@ class GameViewModel : ViewModel() {
 
     fun checkLetter(letter: String){
         if (letter.isEmpty()) return // si letra vacia, nada
+        if (_uiState.value.lostWord != null) return // mientras dialogo abierto, bloquear
         val state = _uiState.value
         if (state.usedLetters.contains(letter)) { // letra repetida
             _uiState.update { it.copy(isLetterUsed = true) }
@@ -112,9 +113,15 @@ class GameViewModel : ViewModel() {
             val attempts = state.attemptsLeft - 1
             if (attempts == 0) { // no mas intentos
                 _uiState.update {
-                    it.copy(playedWords = it.playedWords + PlayedWord(currentWord, false))
+                    it.copy(
+                        usedLetters = newUsed,
+                        attemptsLeft = 0,
+                        mistakes = it.mistakes + 1, // ahorcado completo
+                        isLetterUsed = false,
+                        lostWord = currentWord,
+                        playedWords = it.playedWords + PlayedWord(currentWord, false)
+                    )
                 }
-                nextWord()
             } else { // sino, fallo
                 _uiState.update {
                     it.copy(
@@ -159,6 +166,13 @@ class GameViewModel : ViewModel() {
                 )
             }
         }
+    }
+
+    // palabra perdida visualizada, siguiente palabra
+    fun dismissLostWord() {
+        if (_uiState.value.lostWord == null) return
+        _uiState.update { it.copy(lostWord = null) }
+        nextWord()
     }
 
 

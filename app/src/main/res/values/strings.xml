@@ -10,6 +10,12 @@
     <string name="leave_yes">Abandonar</string>
     <string name="leave_no">Seguir jugando</string>
     <string name="hangman_image">Imagen del ahorcado</string>
+    <string name="word_lost_title">¡No has adivinado la palabra!</string>
+    <string name="word_lost_text">La palabra: %s.</string>
+    <string name="next_word">Siguiente</string>
+    <string name="see_result">Ver resultado</string>
+    <string name="home_title">Inicio</string>
+    <string name="game_title">Partida</string>
 
     <!-- HomeScreen -->
     <string name="app_title">El Ahorcado</string>

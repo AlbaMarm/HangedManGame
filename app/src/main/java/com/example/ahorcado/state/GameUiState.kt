@@ -16,7 +16,8 @@ data class GameUiState(
     val category: Category = Category.PAISES,
     val difficulty: Difficulty = Difficulty.NORMAL,
     val wordsPerGame: Int = WORDS_PER_GAME,
-    val playedWords: List<PlayedWord> = emptyList()
+    val playedWords: List<PlayedWord> = emptyList(),
+    val lostWord: String? = null, // palabra cuando pierdes
 )
 
 // Palabra jugada
