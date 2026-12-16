@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -13,10 +14,14 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -46,6 +51,9 @@ fun AhorcadoApp(
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
     val settings by settingsViewModel.uiState.collectAsState()
+    var pendingDestination by rememberSaveable { mutableStateOf<String?>(null) }
+    val inGame = currentRoute?.startsWith(AhorcadoScreen.Juego.name) == true
+
     val titleRes = when {
         currentRoute == AhorcadoScreen.Ajustes.name -> R.string.settings_title
         currentRoute?.startsWith(AhorcadoScreen.Juego.name) == true -> R.string.game_title
@@ -58,6 +66,30 @@ fun AhorcadoApp(
         unselectedIconColor = MaterialTheme.colorScheme.onBackground,
         indicatorColor = MaterialTheme.colorScheme.primary
     )
+
+    // si salir mientras juego, aviso previo
+    pendingDestination?.let { destination ->
+        AlertDialog(
+            onDismissRequest = { pendingDestination = null },
+            title = { Text(stringResource(R.string.leave_title)) },
+            text = { Text(stringResource(R.string.leave_text)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    pendingDestination = null
+                    if (destination == AhorcadoScreen.Inicio.name) {
+                        navController.popBackStack(AhorcadoScreen.Inicio.name, inclusive = false)
+                    } else {
+                        navController.navigate(destination)
+                    }
+                }) { Text(stringResource(R.string.leave_yes)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { pendingDestination = null }) {
+                    Text(stringResource(R.string.leave_no))
+                }
+            }
+        )
+    }
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
@@ -82,7 +114,11 @@ fun AhorcadoApp(
                     selected = currentRoute != AhorcadoScreen.Ajustes.name,
                     onClick = {
                         // Volver a Inicio -->
-                        navController.popBackStack(AhorcadoScreen.Inicio.name, inclusive = false)
+                        if (inGame) {
+                            pendingDestination = AhorcadoScreen.Inicio.name
+                        } else {
+                            navController.popBackStack(AhorcadoScreen.Inicio.name, inclusive = false)
+                        }
                     },
                     icon = { Icon(Icons.Default.PlayArrow, contentDescription = stringResource(R.string.play)) },
                     colors = itemColors
@@ -90,7 +126,9 @@ fun AhorcadoApp(
                 NavigationBarItem(
                     selected = currentRoute == AhorcadoScreen.Ajustes.name,
                     onClick = {
-                        if (currentRoute != AhorcadoScreen.Ajustes.name) {
+                        if (inGame) {
+                            pendingDestination = AhorcadoScreen.Ajustes.name
+                        } else if (currentRoute != AhorcadoScreen.Ajustes.name) {
                             navController.navigate(AhorcadoScreen.Ajustes.name)
                         }
                     },
